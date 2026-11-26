@@ -374,6 +374,9 @@ export const horizontalLaser2dScanEvents = new WsEventEmitter<PointCloudMsg>(
 /** Terrain scan events */
 export const terrainScanEvents = new WsEventEmitter<PointCloudMsg>('/terrain_scan');
 
+/** Ultrasonic echo point cloud events */
+export const ultrasonicEchoesEvents = new WsEventEmitter<PointCloudMsg>('/ultrasonic_echoes/points2');
+
 /** Twist feedback events */
 export const twistFeedbackEvents = new WsEventEmitter<TwistFeedbackMsg>('/twist_feedback');
 
