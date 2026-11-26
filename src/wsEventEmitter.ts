@@ -387,8 +387,11 @@ export const actionEvents = new WsEventEmitter<ActionMsg>('/action');
  *
  * Normalizes both wire formats to RgbCameraData before dispatching: a legacy JSON
  * frame carries base64, a protobuf VideoData frame carries the bytes already.
+ *
+ * Exported so callers can subscribe to camera topics discovered at runtime
+ * (e.g. from the published topic list) instead of a fixed emitter constant.
  */
-class RgbCameraEventEmitter {
+export class RgbCameraEventEmitter {
   private handlers = new Set<EventHandler<RgbCameraData>>();
   private wsUnsubscribe: (() => void) | null = null;
 
