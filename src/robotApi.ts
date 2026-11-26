@@ -1183,6 +1183,17 @@ export class RobotApi {
   }
 
   /**
+   * Clear flip (tilt) error.
+   */
+  async clearFlipError(): Promise<boolean> {
+    return this.apiCall(
+      () => this.postImpl('services/monitor/clear_flip_error', {}),
+      'Clear Flip Error',
+      false,
+    );
+  }
+
+  /**
    * Soft reset wheels.
    */
   async resetWheels(): Promise<boolean> {
