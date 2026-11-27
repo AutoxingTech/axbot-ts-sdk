@@ -7,6 +7,7 @@ import { ax_proto_msgs } from './proto/generated.js';
 import {
   CollectedDataItem,
   MapItem,
+  MapFileUpdateRequest,
   StartMappingRequest,
   StopMappingRequest,
   DeviceInfo,
@@ -672,6 +673,26 @@ export class RobotApi {
 
   async updateMap(id: number, patch: Partial<MapItem>): Promise<boolean> {
     return this.apiCall(() => this.patchImpl(`maps/${id}`, patch), 'Update Map', false);
+  }
+
+  async updateMapWithFile(id: number, request: MapFileUpdateRequest): Promise<boolean> {
+    return this.apiCall(
+      async () => {
+        const deviceInfoResponse = await this.getImpl('device/info');
+        if (!deviceInfoResponse.ok) {
+          return deviceInfoResponse;
+        }
+
+        const deviceInfo = (await deviceInfoResponse.json()) as DeviceInfo;
+        if (deviceInfo.caps?.mapUpdateWithFile !== true) {
+          throw new Error('Robot does not support mapUpdateWithFile');
+        }
+
+        return this.postImpl(`maps/${id}`, request);
+      },
+      'Update Map From File',
+      false,
+    );
   }
 
   async uploadMap(formData: FormData): Promise<MapItem | null> {

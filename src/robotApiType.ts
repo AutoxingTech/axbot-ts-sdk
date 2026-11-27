@@ -12,6 +12,9 @@ export interface StopMappingRequest {
 }
 
 export interface RobotCaps {
+  /** Supports POST /maps/{id} with carto_map_filename or occupancy_grid_filename. */
+  mapUpdateWithFile?: boolean;
+
   supportsImuRecalibrateService?: boolean;
   supportsShutdownService?: boolean;
   supportsRestartService?: boolean;
@@ -431,6 +434,25 @@ export type MapItem = {
   // Overlays JSON string containing POI data
   overlays?: string;
 };
+
+type MapFileUpdateFields = Partial<
+  Pick<
+    MapItem,
+    | 'map_name'
+    | 'map_version'
+    | 'overlays_version'
+    | 'grid_origin_x'
+    | 'grid_origin_y'
+    | 'grid_resolution'
+    | 'overlays'
+  >
+>;
+
+export type MapFileUpdateRequest = MapFileUpdateFields &
+  (
+    | { carto_map_filename: string; occupancy_grid_filename?: string }
+    | { carto_map_filename?: string; occupancy_grid_filename: string }
+  );
 
 /**
  * Dynamic traffic info: the no-passing zones overlaid on the current map.
