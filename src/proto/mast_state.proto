@@ -15,8 +15,8 @@ message MastState {
         }
     }
 
-    float            target_height  = 1;  // metres
-    float            current_height = 2;  // metres
+    float            target_height  = 1;  // metres. Defined as the bottom of the fork, above ground
+    float            current_height = 2;  // metres. Defined as the bottom of the fork, above ground
     MotionState.Type motion_state   = 3;
     int32            error          = 4;
     string           error_message  = 5;

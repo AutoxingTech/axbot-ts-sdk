@@ -157,6 +157,10 @@ export interface SlamStateMsg extends TopicMsg {
   position_quality?: number; // since 2.3.0
   lidar_matched?: boolean; // since 2.1.0
   lidar_matching_score?: number; // since 2.1.0
+
+  /** True when the gyro bias needs recalibration. The robot calibrates it
+   * automatically once it stops; no service call is needed. */
+  needs_calibrate_gyro_bias?: boolean; // since 2.15.0
 }
 
 /**

@@ -34,8 +34,9 @@ message MoveFailReason {
         CONTROL_COSTMAP_ERROR = 16 [(display_text) = "局部避障地图数据出现错误,当前避障传感器数据异常"];
         POWER_CABLE_CONNECTED = 17 [(display_text) = "当前正在用线充电中"];
         ROTATE_TIMEOUT = 18 [(display_text) = "旋转长时间无法完成"];
-        ENDING_POINT_NOT_SIGNIFICANTLY_CHANGED = 19 [(display_text) = "终点未发生大的改变（在精度阈值内）"];
-        ENDING_POINT_APPROACHING = 20 [(display_text) = "接近终点（剩余距离在阈值内），不再重算路线"];
+        // 19 was ENDING_POINT_NOT_SIGNIFICANTLY_CHANGED, 20 was ENDING_POINT_APPROACHING.
+        // Both were planning-internal hints that never reached a consumer; never reuse them.
+        reserved 19, 20;
         ENDING_POINT_NOT_SPECIFIED = 21 [(display_text) = "未指定终点"];
 
         // charging
@@ -46,6 +47,7 @@ message MoveFailReason {
         INVALID_CHARGE_DOCK = 103 [(display_text) = "无效的充电桩位姿"];
         ALREADY_IN_CHARGING = 104 [(display_text) = "当前已经在充电中"];
         NO_CHARGE_CURRENT = 105 [(display_text) = "TOUCH后长时间没有收到电流"];
+        CHARGE_TOUCH_SIGNAL_FAULT = 106 [(display_text) = "TOUCH 信号持续误触发"];
 
         // cargo conveyer docking
         INVALID_CABINET_POS = 200 [(display_text) = "无效的货柜点"];
@@ -92,6 +94,7 @@ message MoveFailReason {
         POI_DETECTION_ERROR = 700 [(display_text) = "未识别到 POI"];
         POI_UNREACHABLE = 701 [(display_text) = "无法到达 POI"];
         BARCODE_DETECTION_ERROR = 702 [(display_text) = "未识别到 barcode"];
+        BARCODE_DOCKING_ROUTE_FAILED = 703 [(display_text) = "无法生成对接路线"];
 
         // truck loading/unloading
         NOT_AT_TRUCK_GROUND_POINT = 800 [(display_text) = "不在货车候车点"];
@@ -102,6 +105,7 @@ message MoveFailReason {
         NO_RACK_IN_TRUCK = 805 [(display_text) = "货车上没有可用的货架"];
         NO_FREE_SPACE_IN_TRUCK = 806 [(display_text) = "货车上没有可用的空位"];
         TRUCK_RACK_STATE_UNKNOWN = 807 [(display_text) = "货车货架位状态未知，无法判断任务能否执行"];
+        LIFTGATE_CLOSE_FAILED = 808 [(display_text) = "尾板未能关闭"];
 
         PLATFORM_ALERT_ERROR = 1000 [(display_text) = "系统异常"];
         SERVICE_CALL_ERROR = 1001 [(display_text) = "请求规控服务异常（restapi 使用）"];

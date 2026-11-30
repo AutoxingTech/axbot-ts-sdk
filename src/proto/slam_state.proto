@@ -52,6 +52,7 @@ message SlamState {
     bool wheel_slipping = 20;
     bool wheel_major_slipping = 21;
     bool move_cautiously = 22;
+    bool needs_calibrate_gyro_bias = 23;
 
     ///////////////////////////
     // Debug info.

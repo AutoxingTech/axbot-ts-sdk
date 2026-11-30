@@ -1,5 +1,6 @@
 # CHANGELOG
 
+- 2026-11-30 proto: Sync ax_msgs, adding needs_calibrate_gyro_bias to SlamState
 - 2026-11-23 wsEventEmitter: Export RgbCameraEventEmitter so camera topics discovered at runtime can be subscribed
 - 2026-11-18 robotApi: Add planRoute API for POST /ros/navi/plan_route, with decodeRoutePlanPoints to restore the delta-encoded route
 - 2026-11-17 robotApi: Add calibrateForkliftHeadLidar API for POST /services/calibrate_forklift_head_lidar

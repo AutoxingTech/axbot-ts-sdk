@@ -12851,8 +12851,6 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
          * @property {number} CONTROL_COSTMAP_ERROR=16 CONTROL_COSTMAP_ERROR value
          * @property {number} POWER_CABLE_CONNECTED=17 POWER_CABLE_CONNECTED value
          * @property {number} ROTATE_TIMEOUT=18 ROTATE_TIMEOUT value
-         * @property {number} ENDING_POINT_NOT_SIGNIFICANTLY_CHANGED=19 ENDING_POINT_NOT_SIGNIFICANTLY_CHANGED value
-         * @property {number} ENDING_POINT_APPROACHING=20 ENDING_POINT_APPROACHING value
          * @property {number} ENDING_POINT_NOT_SPECIFIED=21 ENDING_POINT_NOT_SPECIFIED value
          * @property {number} CHARGE_RETRY_COUNT_EXCEEDED=100 CHARGE_RETRY_COUNT_EXCEEDED value
          * @property {number} CHARGE_DOCK_DETECTION_ERROR=101 CHARGE_DOCK_DETECTION_ERROR value
@@ -12860,6 +12858,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
          * @property {number} INVALID_CHARGE_DOCK=103 INVALID_CHARGE_DOCK value
          * @property {number} ALREADY_IN_CHARGING=104 ALREADY_IN_CHARGING value
          * @property {number} NO_CHARGE_CURRENT=105 NO_CHARGE_CURRENT value
+         * @property {number} CHARGE_TOUCH_SIGNAL_FAULT=106 CHARGE_TOUCH_SIGNAL_FAULT value
          * @property {number} INVALID_CABINET_POS=200 INVALID_CABINET_POS value
          * @property {number} CABINET_DETECTION_ERROR=201 CABINET_DETECTION_ERROR value
          * @property {number} NO_DOCK_WITH_CONVEYER=202 NO_DOCK_WITH_CONVEYER value
@@ -12894,6 +12893,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
          * @property {number} POI_DETECTION_ERROR=700 POI_DETECTION_ERROR value
          * @property {number} POI_UNREACHABLE=701 POI_UNREACHABLE value
          * @property {number} BARCODE_DETECTION_ERROR=702 BARCODE_DETECTION_ERROR value
+         * @property {number} BARCODE_DOCKING_ROUTE_FAILED=703 BARCODE_DOCKING_ROUTE_FAILED value
          * @property {number} NOT_AT_TRUCK_GROUND_POINT=800 NOT_AT_TRUCK_GROUND_POINT value
          * @property {number} LIFTGATE_WAIT_TIMEOUT=801 LIFTGATE_WAIT_TIMEOUT value
          * @property {number} JACK_OPERATION_FAILED=802 JACK_OPERATION_FAILED value
@@ -12902,6 +12902,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
          * @property {number} NO_RACK_IN_TRUCK=805 NO_RACK_IN_TRUCK value
          * @property {number} NO_FREE_SPACE_IN_TRUCK=806 NO_FREE_SPACE_IN_TRUCK value
          * @property {number} TRUCK_RACK_STATE_UNKNOWN=807 TRUCK_RACK_STATE_UNKNOWN value
+         * @property {number} LIFTGATE_CLOSE_FAILED=808 LIFTGATE_CLOSE_FAILED value
          * @property {number} PLATFORM_ALERT_ERROR=1000 PLATFORM_ALERT_ERROR value
          * @property {number} SERVICE_CALL_ERROR=1001 SERVICE_CALL_ERROR value
          * @property {number} INTERNAL_ERROR=1002 INTERNAL_ERROR value
@@ -12930,8 +12931,6 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             values[valuesById[16] = "CONTROL_COSTMAP_ERROR"] = 16;
             values[valuesById[17] = "POWER_CABLE_CONNECTED"] = 17;
             values[valuesById[18] = "ROTATE_TIMEOUT"] = 18;
-            values[valuesById[19] = "ENDING_POINT_NOT_SIGNIFICANTLY_CHANGED"] = 19;
-            values[valuesById[20] = "ENDING_POINT_APPROACHING"] = 20;
             values[valuesById[21] = "ENDING_POINT_NOT_SPECIFIED"] = 21;
             values[valuesById[100] = "CHARGE_RETRY_COUNT_EXCEEDED"] = 100;
             values[valuesById[101] = "CHARGE_DOCK_DETECTION_ERROR"] = 101;
@@ -12939,6 +12938,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             values[valuesById[103] = "INVALID_CHARGE_DOCK"] = 103;
             values[valuesById[104] = "ALREADY_IN_CHARGING"] = 104;
             values[valuesById[105] = "NO_CHARGE_CURRENT"] = 105;
+            values[valuesById[106] = "CHARGE_TOUCH_SIGNAL_FAULT"] = 106;
             values[valuesById[200] = "INVALID_CABINET_POS"] = 200;
             values[valuesById[201] = "CABINET_DETECTION_ERROR"] = 201;
             values[valuesById[202] = "NO_DOCK_WITH_CONVEYER"] = 202;
@@ -12973,6 +12973,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             values[valuesById[700] = "POI_DETECTION_ERROR"] = 700;
             values[valuesById[701] = "POI_UNREACHABLE"] = 701;
             values[valuesById[702] = "BARCODE_DETECTION_ERROR"] = 702;
+            values[valuesById[703] = "BARCODE_DOCKING_ROUTE_FAILED"] = 703;
             values[valuesById[800] = "NOT_AT_TRUCK_GROUND_POINT"] = 800;
             values[valuesById[801] = "LIFTGATE_WAIT_TIMEOUT"] = 801;
             values[valuesById[802] = "JACK_OPERATION_FAILED"] = 802;
@@ -12981,6 +12982,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             values[valuesById[805] = "NO_RACK_IN_TRUCK"] = 805;
             values[valuesById[806] = "NO_FREE_SPACE_IN_TRUCK"] = 806;
             values[valuesById[807] = "TRUCK_RACK_STATE_UNKNOWN"] = 807;
+            values[valuesById[808] = "LIFTGATE_CLOSE_FAILED"] = 808;
             values[valuesById[1000] = "PLATFORM_ALERT_ERROR"] = 1000;
             values[valuesById[1001] = "SERVICE_CALL_ERROR"] = 1001;
             values[valuesById[1002] = "INTERNAL_ERROR"] = 1002;
@@ -13820,8 +13822,6 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 case 16:
                 case 17:
                 case 18:
-                case 19:
-                case 20:
                 case 21:
                 case 100:
                 case 101:
@@ -13829,6 +13829,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 case 103:
                 case 104:
                 case 105:
+                case 106:
                 case 200:
                 case 201:
                 case 202:
@@ -13863,6 +13864,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 case 700:
                 case 701:
                 case 702:
+                case 703:
                 case 800:
                 case 801:
                 case 802:
@@ -13871,6 +13873,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 case 805:
                 case 806:
                 case 807:
+                case 808:
                 case 1000:
                 case 1001:
                 case 1002:
@@ -13905,8 +13908,6 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                     case 16:
                     case 17:
                     case 18:
-                    case 19:
-                    case 20:
                     case 21:
                     case 100:
                     case 101:
@@ -13914,6 +13915,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                     case 103:
                     case 104:
                     case 105:
+                    case 106:
                     case 200:
                     case 201:
                     case 202:
@@ -13948,6 +13950,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                     case 700:
                     case 701:
                     case 702:
+                    case 703:
                     case 800:
                     case 801:
                     case 802:
@@ -13956,6 +13959,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                     case 805:
                     case 806:
                     case 807:
+                    case 808:
                     case 1000:
                     case 1001:
                     case 1002:
@@ -14218,14 +14222,6 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             case 18:
                 message.fail_reason = 18;
                 break;
-            case "ENDING_POINT_NOT_SIGNIFICANTLY_CHANGED":
-            case 19:
-                message.fail_reason = 19;
-                break;
-            case "ENDING_POINT_APPROACHING":
-            case 20:
-                message.fail_reason = 20;
-                break;
             case "ENDING_POINT_NOT_SPECIFIED":
             case 21:
                 message.fail_reason = 21;
@@ -14253,6 +14249,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             case "NO_CHARGE_CURRENT":
             case 105:
                 message.fail_reason = 105;
+                break;
+            case "CHARGE_TOUCH_SIGNAL_FAULT":
+            case 106:
+                message.fail_reason = 106;
                 break;
             case "INVALID_CABINET_POS":
             case 200:
@@ -14390,6 +14390,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             case 702:
                 message.fail_reason = 702;
                 break;
+            case "BARCODE_DOCKING_ROUTE_FAILED":
+            case 703:
+                message.fail_reason = 703;
+                break;
             case "NOT_AT_TRUCK_GROUND_POINT":
             case 800:
                 message.fail_reason = 800;
@@ -14421,6 +14425,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             case "TRUCK_RACK_STATE_UNKNOWN":
             case 807:
                 message.fail_reason = 807;
+                break;
+            case "LIFTGATE_CLOSE_FAILED":
+            case 808:
+                message.fail_reason = 808;
                 break;
             case "PLATFORM_ALERT_ERROR":
             case 1000:
@@ -14534,14 +14542,6 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                     case 18:
                         message.fail_reasons[i] = 18;
                         break;
-                    case "ENDING_POINT_NOT_SIGNIFICANTLY_CHANGED":
-                    case 19:
-                        message.fail_reasons[i] = 19;
-                        break;
-                    case "ENDING_POINT_APPROACHING":
-                    case 20:
-                        message.fail_reasons[i] = 20;
-                        break;
                     case "ENDING_POINT_NOT_SPECIFIED":
                     case 21:
                         message.fail_reasons[i] = 21;
@@ -14569,6 +14569,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                     case "NO_CHARGE_CURRENT":
                     case 105:
                         message.fail_reasons[i] = 105;
+                        break;
+                    case "CHARGE_TOUCH_SIGNAL_FAULT":
+                    case 106:
+                        message.fail_reasons[i] = 106;
                         break;
                     case "INVALID_CABINET_POS":
                     case 200:
@@ -14706,6 +14710,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                     case 702:
                         message.fail_reasons[i] = 702;
                         break;
+                    case "BARCODE_DOCKING_ROUTE_FAILED":
+                    case 703:
+                        message.fail_reasons[i] = 703;
+                        break;
                     case "NOT_AT_TRUCK_GROUND_POINT":
                     case 800:
                         message.fail_reasons[i] = 800;
@@ -14737,6 +14745,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                     case "TRUCK_RACK_STATE_UNKNOWN":
                     case 807:
                         message.fail_reasons[i] = 807;
+                        break;
+                    case "LIFTGATE_CLOSE_FAILED":
+                    case 808:
+                        message.fail_reasons[i] = 808;
                         break;
                     case "PLATFORM_ALERT_ERROR":
                     case 1000:
@@ -23791,8 +23803,6 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 case 16:
                 case 17:
                 case 18:
-                case 19:
-                case 20:
                 case 21:
                 case 100:
                 case 101:
@@ -23800,6 +23810,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 case 103:
                 case 104:
                 case 105:
+                case 106:
                 case 200:
                 case 201:
                 case 202:
@@ -23834,6 +23845,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 case 700:
                 case 701:
                 case 702:
+                case 703:
                 case 800:
                 case 801:
                 case 802:
@@ -23842,6 +23854,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 case 805:
                 case 806:
                 case 807:
+                case 808:
                 case 1000:
                 case 1001:
                 case 1002:
@@ -24005,14 +24018,6 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             case 18:
                 message.fail_reason = 18;
                 break;
-            case "ENDING_POINT_NOT_SIGNIFICANTLY_CHANGED":
-            case 19:
-                message.fail_reason = 19;
-                break;
-            case "ENDING_POINT_APPROACHING":
-            case 20:
-                message.fail_reason = 20;
-                break;
             case "ENDING_POINT_NOT_SPECIFIED":
             case 21:
                 message.fail_reason = 21;
@@ -24040,6 +24045,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             case "NO_CHARGE_CURRENT":
             case 105:
                 message.fail_reason = 105;
+                break;
+            case "CHARGE_TOUCH_SIGNAL_FAULT":
+            case 106:
+                message.fail_reason = 106;
                 break;
             case "INVALID_CABINET_POS":
             case 200:
@@ -24177,6 +24186,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             case 702:
                 message.fail_reason = 702;
                 break;
+            case "BARCODE_DOCKING_ROUTE_FAILED":
+            case 703:
+                message.fail_reason = 703;
+                break;
             case "NOT_AT_TRUCK_GROUND_POINT":
             case 800:
                 message.fail_reason = 800;
@@ -24208,6 +24221,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             case "TRUCK_RACK_STATE_UNKNOWN":
             case 807:
                 message.fail_reason = 807;
+                break;
+            case "LIFTGATE_CLOSE_FAILED":
+            case 808:
+                message.fail_reason = 808;
                 break;
             case "PLATFORM_ALERT_ERROR":
             case 1000:
@@ -24975,6 +24992,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
          * @property {boolean|null} [wheel_slipping] SlamState wheel_slipping
          * @property {boolean|null} [wheel_major_slipping] SlamState wheel_major_slipping
          * @property {boolean|null} [move_cautiously] SlamState move_cautiously
+         * @property {boolean|null} [needs_calibrate_gyro_bias] SlamState needs_calibrate_gyro_bias
          * @property {number|null} [uncertainty_radius] SlamState uncertainty_radius
          * @property {number|null} [search_window_radius] SlamState search_window_radius
          * @property {number|null} [position_loss_progress] SlamState position_loss_progress
@@ -25069,6 +25087,14 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
          * @instance
          */
         SlamState.prototype.move_cautiously = false;
+
+        /**
+         * SlamState needs_calibrate_gyro_bias.
+         * @member {boolean} needs_calibrate_gyro_bias
+         * @memberof ax_proto_msgs.SlamState
+         * @instance
+         */
+        SlamState.prototype.needs_calibrate_gyro_bias = false;
 
         /**
          * SlamState uncertainty_radius.
@@ -25222,6 +25248,8 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 writer.uint32(/* id 21, wireType 0 =*/168).bool(message.wheel_major_slipping);
             if (message.move_cautiously != null && Object.hasOwnProperty.call(message, "move_cautiously"))
                 writer.uint32(/* id 22, wireType 0 =*/176).bool(message.move_cautiously);
+            if (message.needs_calibrate_gyro_bias != null && Object.hasOwnProperty.call(message, "needs_calibrate_gyro_bias"))
+                writer.uint32(/* id 23, wireType 0 =*/184).bool(message.needs_calibrate_gyro_bias);
             if (message.uncertainty_radius != null && Object.hasOwnProperty.call(message, "uncertainty_radius"))
                 writer.uint32(/* id 50, wireType 5 =*/405).float(message.uncertainty_radius);
             if (message.search_window_radius != null && Object.hasOwnProperty.call(message, "search_window_radius"))
@@ -25316,6 +25344,10 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                     }
                 case 22: {
                         message.move_cautiously = reader.bool();
+                        break;
+                    }
+                case 23: {
+                        message.needs_calibrate_gyro_bias = reader.bool();
                         break;
                     }
                 case 50: {
@@ -25455,6 +25487,9 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
             if (message.move_cautiously != null && message.hasOwnProperty("move_cautiously"))
                 if (typeof message.move_cautiously !== "boolean")
                     return "move_cautiously: boolean expected";
+            if (message.needs_calibrate_gyro_bias != null && message.hasOwnProperty("needs_calibrate_gyro_bias"))
+                if (typeof message.needs_calibrate_gyro_bias !== "boolean")
+                    return "needs_calibrate_gyro_bias: boolean expected";
             if (message.uncertainty_radius != null && message.hasOwnProperty("uncertainty_radius"))
                 if (typeof message.uncertainty_radius !== "number")
                     return "uncertainty_radius: number expected";
@@ -25598,6 +25633,8 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 message.wheel_major_slipping = Boolean(object.wheel_major_slipping);
             if (object.move_cautiously != null)
                 message.move_cautiously = Boolean(object.move_cautiously);
+            if (object.needs_calibrate_gyro_bias != null)
+                message.needs_calibrate_gyro_bias = Boolean(object.needs_calibrate_gyro_bias);
             if (object.uncertainty_radius != null)
                 message.uncertainty_radius = Number(object.uncertainty_radius);
             if (object.search_window_radius != null)
@@ -25658,6 +25695,7 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 object.wheel_slipping = false;
                 object.wheel_major_slipping = false;
                 object.move_cautiously = false;
+                object.needs_calibrate_gyro_bias = false;
                 object.uncertainty_radius = 0;
                 object.search_window_radius = 0;
                 object.position_loss_progress = 0;
@@ -25693,6 +25731,8 @@ export const ax_proto_msgs = $root.ax_proto_msgs = (() => {
                 object.wheel_major_slipping = message.wheel_major_slipping;
             if (message.move_cautiously != null && message.hasOwnProperty("move_cautiously"))
                 object.move_cautiously = message.move_cautiously;
+            if (message.needs_calibrate_gyro_bias != null && message.hasOwnProperty("needs_calibrate_gyro_bias"))
+                object.needs_calibrate_gyro_bias = message.needs_calibrate_gyro_bias;
             if (message.uncertainty_radius != null && message.hasOwnProperty("uncertainty_radius"))
                 object.uncertainty_radius = options.json && !isFinite(message.uncertainty_radius) ? String(message.uncertainty_radius) : message.uncertainty_radius;
             if (message.search_window_radius != null && message.hasOwnProperty("search_window_radius"))

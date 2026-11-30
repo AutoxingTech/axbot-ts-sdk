@@ -4903,8 +4903,6 @@ export namespace ax_proto_msgs {
             CONTROL_COSTMAP_ERROR = 16,
             POWER_CABLE_CONNECTED = 17,
             ROTATE_TIMEOUT = 18,
-            ENDING_POINT_NOT_SIGNIFICANTLY_CHANGED = 19,
-            ENDING_POINT_APPROACHING = 20,
             ENDING_POINT_NOT_SPECIFIED = 21,
             CHARGE_RETRY_COUNT_EXCEEDED = 100,
             CHARGE_DOCK_DETECTION_ERROR = 101,
@@ -4912,6 +4910,7 @@ export namespace ax_proto_msgs {
             INVALID_CHARGE_DOCK = 103,
             ALREADY_IN_CHARGING = 104,
             NO_CHARGE_CURRENT = 105,
+            CHARGE_TOUCH_SIGNAL_FAULT = 106,
             INVALID_CABINET_POS = 200,
             CABINET_DETECTION_ERROR = 201,
             NO_DOCK_WITH_CONVEYER = 202,
@@ -4946,6 +4945,7 @@ export namespace ax_proto_msgs {
             POI_DETECTION_ERROR = 700,
             POI_UNREACHABLE = 701,
             BARCODE_DETECTION_ERROR = 702,
+            BARCODE_DOCKING_ROUTE_FAILED = 703,
             NOT_AT_TRUCK_GROUND_POINT = 800,
             LIFTGATE_WAIT_TIMEOUT = 801,
             JACK_OPERATION_FAILED = 802,
@@ -4954,6 +4954,7 @@ export namespace ax_proto_msgs {
             NO_RACK_IN_TRUCK = 805,
             NO_FREE_SPACE_IN_TRUCK = 806,
             TRUCK_RACK_STATE_UNKNOWN = 807,
+            LIFTGATE_CLOSE_FAILED = 808,
             PLATFORM_ALERT_ERROR = 1000,
             SERVICE_CALL_ERROR = 1001,
             INTERNAL_ERROR = 1002,
@@ -8861,6 +8862,9 @@ export namespace ax_proto_msgs {
         /** SlamState move_cautiously */
         move_cautiously?: (boolean|null);
 
+        /** SlamState needs_calibrate_gyro_bias */
+        needs_calibrate_gyro_bias?: (boolean|null);
+
         /** SlamState uncertainty_radius */
         uncertainty_radius?: (number|null);
 
@@ -8936,6 +8940,9 @@ export namespace ax_proto_msgs {
 
         /** SlamState move_cautiously. */
         public move_cautiously: boolean;
+
+        /** SlamState needs_calibrate_gyro_bias. */
+        public needs_calibrate_gyro_bias: boolean;
 
         /** SlamState uncertainty_radius. */
         public uncertainty_radius: number;
