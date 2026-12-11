@@ -236,7 +236,7 @@ export interface DetailedBatteryStateMsg extends TopicMsg {
   voltage: number;
   temperature?: number;
   percentage: number;
-  power_supply_status: 'discharging' | 'charging' | 'full';
+  power_supply_status: 'discharging' | 'charging' | 'not_charging' | 'full';
   secs: number;
   capacity: number | 'nan';
   cell_voltage: number[];
