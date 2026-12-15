@@ -20,6 +20,7 @@ import {
   DetectedPalletsMsg,
   DetectedFeaturesMsg,
   DetectedRackMsg,
+  DetectedTrailerMsg,
   RackStatesMsg,
 } from './msgs';
 
@@ -179,6 +180,9 @@ export const detectedPalletsStore = new WsMessageStore<DetectedPalletsMsg>('/det
 // Rack store
 export const detectedRackStore = new WsMessageStore<DetectedRackMsg>('/detected_rack');
 
+// Trailer (towed cart) store
+export const detectedTrailerStore = new WsMessageStore<DetectedTrailerMsg>('/detected_trailer');
+
 // Map rack state store (latched)
 // Accumulated from /detected_rack_states. Racks not observed for ~30 minutes
 // become unknown and are removed. Latched — caches the latest full state.
@@ -210,6 +214,7 @@ const topicStores: Record<string, WsMessageStore<any>> = {
   '/nearby_robot_footprints': nearbyRobotFootprintsStore,
   '/detected_pallets': detectedPalletsStore,
   '/detected_rack': detectedRackStore,
+  '/detected_trailer': detectedTrailerStore,
   '/map_rack_states': mapRackStatesStore,
   '/detected_features/chargers': detectedChargersStore,
 };

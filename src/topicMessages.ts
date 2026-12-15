@@ -72,6 +72,25 @@ export interface DetectedRackMsg extends TopicMsg {
   };
 }
 
+/**
+ * Detected trailer (towed cart) reported on `/detected_trailer`.
+ *
+ * `pose` is the trailer's hitch position in the frame named by `frame`;
+ * `width` runs across the trailer and `depth` along it.
+ */
+export interface DetectedTrailerMsg extends TopicMsg {
+  detected: boolean;
+  /** Frame of `pose`. Anything other than `base_link` is treated as the map frame. */
+  frame?: 'base_link' | 'map';
+  /** Hitch joint offset inside the trailer frame, in metres. */
+  hitch_position: [number, number];
+  /** Length of the tow bar, in metres. */
+  hitch_arm_length: number;
+  pose: PoseType;
+  width: number;
+  depth: number;
+}
+
 // Re-export commonly used proto types so consumers don't need to import from 'axbot-sdk/proto'.
 // Pattern: class → const+type; interface → type only.
 export const RackSpaceState = ax_proto_msgs.RackStates.RackLevelState.SpaceState;
