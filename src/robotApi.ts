@@ -1623,6 +1623,21 @@ export class RobotApi {
     return Array.isArray(json?.names) ? json.names : [];
   }
 
+  async getRosParams(namespaces: readonly string[] = [], signal?: AbortSignal): Promise<Record<string, unknown>> {
+    const query = new URLSearchParams();
+    for (const namespace of namespaces) {
+      query.append('ns', namespace);
+    }
+
+    const path = 'ros/rosmaster/params';
+    const res = await this.getImpl(namespaces.length ? `${path}?${query}` : path, signal);
+    if (!res.ok) {
+      const detail = await this.extractErrorMessage(res);
+      throw new ApiError(detail, res.status);
+    }
+    return (await res.json()).params;
+  }
+
   /**
    * Get a stream of bag messages within a time range.
    * Unlike getBagPlayerChunk, this returns the raw Response for streaming.

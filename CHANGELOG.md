@@ -1,5 +1,6 @@
 # CHANGELOG
 
+- 2026-12-22 robotApi: Add getRosParams API for GET /ros/rosmaster/params with namespace filtering
 - 2026-12-22 robotApi: Add queryDiagnosticLogs API for GET /ros/diagnostics/kernel_logs and /ros/diagnostics/robot_logs, with DiagnosticLogWarmingUpError for index warm-up
 - 2026-11-30 proto: Sync ax_msgs, adding needs_calibrate_gyro_bias to SlamState
 - 2026-11-23 wsEventEmitter: Export RgbCameraEventEmitter so camera topics discovered at runtime can be subscribed
