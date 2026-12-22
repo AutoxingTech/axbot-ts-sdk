@@ -31,6 +31,11 @@ import {
   QueryPoseResponse,
   PoseQueryType,
   TrafficInfo,
+  DiagnosticLogSource,
+  DiagnosticLogQueryOptions,
+  DiagnosticLogQueryResponse,
+  DiagnosticLogWarmupInfo,
+  DiagnosticLogWarmingUpError,
 } from './robotApiType';
 
 export * from './robotApiType';
@@ -1488,6 +1493,58 @@ export class RobotApi {
       'Clear Gyro Scale',
       false,
     );
+  }
+
+  // diagnostic logs
+
+  /**
+   * Query the kernel or robot diagnostic logs by keyword and optional time range.
+   * GET /ros/diagnostics/kernel_logs or GET /ros/diagnostics/robot_logs.
+   *
+   * Older robots answer `404`.
+   *
+   * Throws `DiagnosticLogWarmingUpError` (status 503) while the log index is
+   * still warming up; `retryAfterSec` states how long to wait before retrying.
+   */
+  async queryDiagnosticLogs(
+    source: DiagnosticLogSource,
+    options: DiagnosticLogQueryOptions,
+    signal?: AbortSignal,
+  ): Promise<DiagnosticLogQueryResponse> {
+    const query = new URLSearchParams();
+    for (const keyword of options.keywords) query.append('keyword', keyword);
+    if (options.limit !== undefined) query.set('limit', String(options.limit));
+    if (options.startTime !== undefined) query.set('start_time', String(options.startTime));
+    if (options.endTime !== undefined) query.set('end_time', String(options.endTime));
+
+    const qs = query.toString();
+    const url = `ros/diagnostics/${source}${qs ? `?${qs}` : ''}`;
+    const res = await this.getImpl(url, signal);
+    if (!res.ok) {
+      if (res.status === 503) throw await this.diagnosticLogError(res);
+      const detail = await this.extractErrorMessage(res);
+      throw new ApiError(detail, res.status);
+    }
+    return res.json();
+  }
+
+  private async diagnosticLogError(res: Response): Promise<ApiError> {
+    const text = (await res.text()).trim();
+    let warmup: Partial<DiagnosticLogWarmupInfo> | null = null;
+    try {
+      warmup = JSON.parse(text);
+    } catch {
+      warmup = null;
+    }
+    if (warmup && typeof warmup.retry_after_sec === 'number') {
+      return new DiagnosticLogWarmingUpError(
+        warmup.error ?? text,
+        warmup.retry_after_sec,
+        warmup.indexed_files ?? 0,
+        warmup.total_files ?? 0,
+      );
+    }
+    return new ApiError(text || `${res.status} ${res.statusText}`, res.status);
   }
 
   // ========== Bag Player API ==========

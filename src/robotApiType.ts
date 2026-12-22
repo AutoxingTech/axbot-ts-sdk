@@ -562,3 +562,77 @@ export interface QueryPoseResponse {
 }
 
 export type PoseQueryType = 'charger_pose' | 'pallet_pose' | 'trailer_pose' | 'rack_pose';
+
+// ========== Diagnostic Log Types ==========
+
+/**
+ * Diagnostic log source served by the robot API.
+ * - `kernel_logs`: /var/log/kern.log and its rotated files.
+ * - `robot_logs`: /var/log/syslog and its rotated files, filtered to the
+ *   `start_all` program.
+ */
+export type DiagnosticLogSource = 'kernel_logs' | 'robot_logs';
+
+/**
+ * Query parameters for a diagnostic log search.
+ */
+export interface DiagnosticLogQueryOptions {
+  /**
+   * Required literal ASCII case-insensitive substrings matched against the
+   * message body. Multiple keywords are ORed.
+   */
+  keywords: string[];
+  /** Maximum matching records before grouping. Default 100, range 1-500. */
+  limit?: number;
+  /** Inclusive Unix timestamp in seconds. */
+  startTime?: number;
+  /** Exclusive Unix timestamp in seconds. */
+  endTime?: number;
+}
+
+/**
+ * Consecutive log records that share a timestamp.
+ */
+export interface DiagnosticLogEntry {
+  /** Unix timestamp in seconds. */
+  timestamp: number;
+  /** Messages in write order, including the log level prefix. */
+  messages: string[];
+}
+
+/**
+ * Response from a diagnostic log query.
+ */
+export interface DiagnosticLogQueryResponse {
+  /** Log file queried: `kern.log` or `syslog`. */
+  source: string;
+  /** True when the number of matching records exceeded `limit`. */
+  truncated: boolean;
+  entries: DiagnosticLogEntry[];
+}
+
+/**
+ * Progress reported while a diagnostic log source is still being indexed.
+ */
+export interface DiagnosticLogWarmupInfo {
+  error: string;
+  retry_after_sec: number;
+  indexed_files: number;
+  total_files: number;
+}
+
+/**
+ * Thrown with status 503 while a diagnostic log index is still warming up.
+ * `retryAfterSec` states how long to wait before another attempt.
+ */
+export class DiagnosticLogWarmingUpError extends ApiError {
+  constructor(
+    message: string,
+    public retryAfterSec: number,
+    public indexedFiles: number,
+    public totalFiles: number,
+  ) {
+    super(message, 503);
+    this.name = 'DiagnosticLogWarmingUpError';
+  }
+}
